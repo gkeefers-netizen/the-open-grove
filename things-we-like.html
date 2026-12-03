@@ -385,6 +385,12 @@ footer a{min-height:48px;display:inline-flex;align-items:center}
 .grove-veil-word{font-family:"Alegreya Sans",sans-serif;letter-spacing:.28em;text-transform:uppercase;font-size:.72rem;color:#e3c87e}
 @keyframes grove-moon-pulse{0%,100%{opacity:.75}50%{opacity:1}}
 @media (prefers-reduced-motion: reduce){.grove-veil{transition:none}.grove-veil-mark{animation:none}}
+/* Twinkle — a gentle Yule sparkle on the Atheling link. */
+.twinkle-link{animation:twinkle-glow 3s ease-in-out infinite}
+.twinkle-link::after{content:"✦";margin-left:.3em;font-size:.8em;color:#c9a227;animation:twinkle-star 3s ease-in-out infinite}
+@keyframes twinkle-glow{0%,100%{text-shadow:0 0 2px rgba(201,162,39,0)}50%{text-shadow:0 0 10px rgba(201,162,39,.75)}}
+@keyframes twinkle-star{0%,100%{opacity:.25}50%{opacity:1}}
+@media (prefers-reduced-motion: reduce){.twinkle-link,.twinkle-link::after{animation:none}}
 </style>
 <script type="text/javascript">
     (function(c,l,a,r,i,t,y){
@@ -476,7 +482,7 @@ footer a{min-height:48px;display:inline-flex;align-items:center}
         <p class="sub">Meadery &middot; Roanoke, Virginia</p>
         <p>A Beowulf-inspired meadery in Roanoke, run by veteran Steve Ausband. Their Shield Maiden mead took gold at the 2024 National Mead Crafters Competition. Their tasting room is at 123 Campbell Ave SE in downtown Roanoke, open Thursday to Sunday.</p>
         <p><strong>Why it&rsquo;s here:</strong> A veteran-run meadery making honest mead with a Norse heart — the kind of place we&rsquo;d send a friend who wants a real Yule drink.</p>
-        <p>Find them at <a href="https://athelingmead.com" target="_blank" rel="noopener">athelingmead.com</a> &mdash; or write to <a href="mailto:steve@athelingmead.com">steve@athelingmead.com</a>.</p>
+        <p>Find them at <a class="twinkle-link" href="https://athelingmead.com" target="_blank" rel="noopener">athelingmead.com</a> &mdash; or write to <a href="mailto:steve@athelingmead.com">steve@athelingmead.com</a>.</p>
         <div class="tool-actions">
           <a class="btn btn-moss btn-sm" href="https://athelingmead.com" target="_blank" rel="noopener">Visit their site</a>
         </div>
