@@ -411,6 +411,12 @@ html.hc .hero-glow,html.hc .hero-embers{display:none}
 .grove-veil-word{font-family:"Alegreya Sans",sans-serif;letter-spacing:.28em;text-transform:uppercase;font-size:.72rem;color:#e3c87e}
 @keyframes grove-moon-pulse{0%,100%{opacity:.75}50%{opacity:1}}
 @media (prefers-reduced-motion: reduce){.grove-veil{transition:none}.grove-veil-mark{animation:none}}
+/* Twinkle — a gentle Yule sparkle on the Atheling link. */
+.twinkle-link{animation:twinkle-glow 3s ease-in-out infinite}
+.twinkle-link::after{content:"✦";margin-left:.3em;font-size:.8em;color:#c9a227;animation:twinkle-star 3s ease-in-out infinite}
+@keyframes twinkle-glow{0%,100%{text-shadow:0 0 2px rgba(201,162,39,0)}50%{text-shadow:0 0 10px rgba(201,162,39,.75)}}
+@keyframes twinkle-star{0%,100%{opacity:.25}50%{opacity:1}}
+@media (prefers-reduced-motion: reduce){.twinkle-link,.twinkle-link::after{animation:none}}
 </style>
 <script type="text/javascript">
     (function(c,l,a,r,i,t,y){
@@ -672,11 +678,60 @@ html.hc .hero-glow,html.hc .hero-embers{display:none}
       <article class="raven-card">
         <div class="raven-body">
           <h3>Things We Like</h3>
-          <p>Music, books, tools, and good finds the grove genuinely likes — recommendations, not ads. Starting with a Wytheville rock band and a Pulaski pet store, and growing by your suggestions.</p>
+          <p>Music, books, tools, and good finds the grove genuinely likes — recommendations, not ads. Five local picks so far — a Wytheville rock band, a Pulaski pet store, a Floyd boutique, a Radford body shop, and a Roanoke meadery — and growing by your suggestions.</p>
           <p><a href="things-we-like.html">See what we like &rarr;</a></p>
         </div>
       </article>
     </div>
+  </div>
+</section>
+
+<!-- THINGS WE LIKE -->
+<section class="tight" id="things-we-like">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="rule"></div>
+      <h2>Things We Like</h2>
+      <p>Recommendations, not ads — nobody pays to be listed. Local picks from our corner of southwest Virginia, chosen because we like them.</p>
+    </div>
+    <div class="raven-grid">
+      <article class="raven-card">
+        <div class="raven-body">
+          <h3>Atheling Meadworks</h3>
+          <p>A veteran-run meadery in Roanoke — their Shield Maiden mead took gold at the 2024 National Mead Crafters Competition.</p>
+          <p><a class="twinkle-link" href="https://athelingmead.com" target="_blank" rel="noopener">athelingmead.com &rarr;</a></p>
+        </div>
+      </article>
+      <article class="raven-card">
+        <div class="raven-body">
+          <h3>Dean&rsquo;s Body Shop</h3>
+          <p>A family collision shop in Radford, going on 45 years — they repaired the roof on our car, and treated us like people, not numbers.</p>
+          <p><a href="https://www.deansbodyshopradford.com" target="_blank" rel="noopener">Visit their site &rarr;</a></p>
+        </div>
+      </article>
+      <article class="raven-card">
+        <div class="raven-body">
+          <h3>Wings Tails &amp; Fins</h3>
+          <p>A Pulaski pet store for reptiles and exotics — with 10% off for veterans and service members.</p>
+          <p><a href="https://www.facebook.com/WTFpets/" target="_blank" rel="noopener">Facebook Page &rarr;</a></p>
+        </div>
+      </article>
+      <article class="raven-card">
+        <div class="raven-body">
+          <h3>Cordelia&rsquo;s Fine Goods</h3>
+          <p>A Floyd boutique of handcrafted gifts and home d&eacute;cor, made by Floyd County makers.</p>
+          <p><a href="https://www.facebook.com/1162645706923462" target="_blank" rel="noopener">Facebook Page &rarr;</a></p>
+        </div>
+      </article>
+      <article class="raven-card">
+        <div class="raven-body">
+          <h3>21 Blackbirds</h3>
+          <p>A rock n&rsquo; roll band from Wytheville — their first album, <em>Best Intentions</em>, is out now.</p>
+          <p><a href="https://www.facebook.com/21BlackbirdsOfficial/" target="_blank" rel="noopener">Facebook Page &rarr;</a></p>
+        </div>
+      </article>
+    </div>
+    <p style="margin-top:18px"><a href="things-we-like.html">See all things we like &rarr;</a></p>
   </div>
 </section>
 
