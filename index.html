@@ -483,14 +483,14 @@ html.hc .hero-glow,html.hc .hero-embers{display:none}
 
 <div class="today" role="region" aria-label="Today in the turning year">
   <div class="today-in">
-    <div class="cell"><div class="k">Today</div><div class="v" id="t-date">Friday, November 27, 2026</div><div class="s" id="t-season">Autumn, the harvest half</div></div>
-    <div class="cell"><div class="k">The Moon</div><div class="v" id="t-moon">Waning Gibbous</div><div class="s" id="t-moon-s">About 55% lit · 21.6 days into the cycle</div></div>
-    <div class="cell"><div class="k">Next full moon · Esbat</div><div class="v" id="t-esbat">Cold Moon</div><div class="s" id="t-esbat-s">Wed, December 23 · in 22 days — plan your esbat now.</div></div>
+    <div class="cell"><div class="k">Today</div><div class="v" id="t-date">Tuesday, December 15, 2026</div><div class="s" id="t-season">Autumn, the harvest half</div></div>
+    <div class="cell"><div class="k">The Moon</div><div class="v" id="t-moon">Waxing Crescent</div><div class="s" id="t-moon-s">About 36% lit · 6.1 days into the cycle</div></div>
+    <div class="cell"><div class="k">Next full moon · Esbat</div><div class="v" id="t-esbat">Cold Moon</div><div class="s" id="t-esbat-s">Wed, December 23 · in 8 days — plan your esbat now.</div></div>
     <div class="cell"><div class="k">Season of</div><div class="v" id="t-fest">Samhain</div><div class="s" id="t-fest-s">The last harvest &amp; the thinning veil</div></div>
-    <div class="cell"><div class="k">Next festival</div><div class="v" id="t-next">Yule</div><div class="s" id="t-next-s">Around Dec 21 · Winter Solstice · in 24 days</div></div>
-    <div class="cell"><div class="k">Countdown</div><div class="v" id="t-count">24 days</div><div class="s" id="t-count-s">until Yule · Monday, December 21, 2026</div></div>
+    <div class="cell"><div class="k">Next festival</div><div class="v" id="t-next">Yule</div><div class="s" id="t-next-s">Around Dec 21 · Winter Solstice · in 6 days</div></div>
+    <div class="cell"><div class="k">Countdown</div><div class="v" id="t-count">6 days</div><div class="s" id="t-count-s">until Yule · Monday, December 21, 2026</div></div>
   </div>
-  <noscript><p style="text-align:center;font-size:.95rem;padding:6px 20px 0">The dates above are as of Friday, November 27, 2026 — written into this page when it was last updated. With JavaScript on, the small script on this page refreshes them daily. The full festival calendar is on the <a href="wheel.html">Wheel of the Year</a> page.</p></noscript>
+  <noscript><p style="text-align:center;font-size:.95rem;padding:6px 20px 0">The dates above are as of Tuesday, December 15, 2026 — written into this page when it was last updated. With JavaScript on, the small script on this page refreshes them daily. The full festival calendar is on the <a href="wheel.html">Wheel of the Year</a> page.</p></noscript>
   <div class="today-actions">
     <button class="btn btn-gold btn-sm" id="focus-open-3" type="button">Focus space — moon &amp; verse only</button>
     <a class="btn btn-ghost btn-sm" href="library/recipes.html">Plan with the ritual recipes</a>
@@ -740,7 +740,7 @@ html.hc .hero-glow,html.hc .hero-embers{display:none}
       <article class="raven-card">
         <div class="raven-body">
           <h3>Avon &mdash; Jessica Giles</h3>
-          <p>Jessica&rsquo;s Avon shop &mdash; beauty, bath and body, and holiday gifts. Campaign 25 is live now, with free shipping on orders $60+.</p>
+          <p>Jessica&rsquo;s Avon shop &mdash; beauty, bath and body, and holiday gifts. See the current brochure for the latest offers.</p>
           <p><a href="https://www.avon.com/brochure?rep=jgiles4678" target="_blank" rel="noopener">Browse the brochure &rarr;</a></p>
         </div>
       </article>
@@ -1041,7 +1041,7 @@ function moonPhase(date){
   else if (age < 9.23){ name='First Quarter'; emoji='🌓'; }
   else if (age < 14.5){ name='Waxing Gibbous'; emoji='🌔'; }
   else if (age < 16.61){ name='Full Moon'; emoji='🌕'; }
-  else if (age < 22.15){ name='Waning Gibbous'; emoji='🌖'; }
+  else if (age < 22.15){ name='Waxing Crescent'; emoji='🌖'; }
   else if (age < 23.99){ name='Last Quarter'; emoji='🌗'; }
   else { name='Waning Crescent'; emoji='🌘'; }
   return { age: age, illum: illum, name: name, emoji: emoji };
