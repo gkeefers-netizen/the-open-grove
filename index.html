@@ -9,7 +9,7 @@
 <meta name="msvalidate.01" content="9769EF7A724FC52F0CB0E618B3B3C6C8" />
 <meta name='impact-site-verification' value='2d620e04-6c87-49ad-8e22-07e8924fc83c'>
 <script type="text/javascript">(function(i,m,p,a,c,t){c.ire_o=p;c[p]=c[p]||function(){(c[p].a=c[p].a||[]).push(arguments)};t=a.createElement(m);var z=a.getElementsByTagName(m)[0];t.async=1;t.src=i;z.parentNode.insertBefore(t,z)})('https://utt.impactcdn.com/P-A8369092-635c-4cc0-aa3f-539fc7a713391.js','script','impactStat',document,window);impactStat('transformLinks');impactStat('trackImpression');</script>
-<link rel="icon" href="data:," />
+<link rel="icon" href="images/favicon.svg" type="image/svg+xml" />
 <title>The Open Grove — Norse &amp; Heathen Practice for Beginners</title>
 <meta name="description" content="Plainspoken Norse & Heathen practice for beginners — old gods, runes, and the turning year, honest about history vs. modern practice." />
 <meta property="og:title" content="The Open Grove — Norse &amp; Heathen Practice for Beginners" />
@@ -1071,11 +1071,11 @@ function fillToday(){
   document.getElementById('t-date').textContent = dateStr;
   var sd = new Date(now); if (HEMISPHERE === 'south') sd.setMonth(sd.getMonth() + 6);
   var yr = sd.getFullYear();
-  var season = (sd >= new Date(yr,11,21) || sd < new Date(yr,2,20)) ? 'Deep winter approaches' :
+  var season = (sd >= new Date(yr,11,21) || sd < new Date(yr,2,20)) ? 'Winter, the dark half of the year' :
     sd < new Date(yr,4,1) ? 'Spring, in the old reckoning' :
     sd < new Date(yr,5,21) ? 'Summer, in the old reckoning' :
     sd < new Date(yr,8,22) ? 'High summer, turning' :
-    sd < new Date(yr,11,1) ? 'Autumn, the harvest half' : 'Winter, the dark half of the year';
+    sd < new Date(yr,11,1) ? 'Autumn, turning to the dark half' : 'Winter, the dark half of the year';
   document.getElementById('t-season').textContent = season;
   document.getElementById('t-moon').textContent = MOON_NOW.name;
   document.getElementById('t-moon-s').textContent = 'About ' + MOON_NOW.illum + '% lit · ' + MOON_NOW.age.toFixed(1) + ' days into the cycle';
@@ -1262,6 +1262,7 @@ showVerse();
   else { requestAnimationFrame(function(){ requestAnimationFrame(reveal); }); }
   document.addEventListener('click', function(ev){
     if (reduced) return;
+    if (ev.defaultPrevented || ev.button !== 0 || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
     var a = ev.target.closest ? ev.target.closest('a') : null;
     if (!a) return;
     var href = a.getAttribute('href');
@@ -1273,7 +1274,7 @@ showVerse();
     if (url.pathname === window.location.pathname && url.search === window.location.search) return;
     ev.preventDefault();
     veil.classList.add('on');
-    window.setTimeout(function(){ window.location.href = url.href; }, 380);
+    window.setTimeout(function(){ window.location.href = url.href; }, 150);
   });
 })();
 </script>

@@ -763,7 +763,7 @@ function applyContrast(on){
     if (url.pathname === window.location.pathname && url.search === window.location.search) return;
     ev.preventDefault();
     veil.classList.add('on');
-    window.setTimeout(function(){ window.location.href = url.href; }, 380);
+    window.setTimeout(function(){ window.location.href = url.href; }, 150);
   });
 })();
 </script>

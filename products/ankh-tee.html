@@ -53,7 +53,7 @@ footer{padding:28px 0 60px;border-top:1px solid var(--line);color:var(--ink-soft
 .grove-veil-word{font-family:"Alegreya Sans",sans-serif;letter-spacing:.28em;text-transform:uppercase;font-size:.72rem;color:#e3c87e}
 @keyframes grove-moon-pulse{0%,100%{opacity:.75}50%{opacity:1}}
 @media (prefers-reduced-motion: reduce){.grove-veil{transition:none}.grove-veil-mark{animation:none}}
-</style>
+.skip-link{position:absolute;left:-9999px;top:0;background:#23402e;color:#fff;padding:10px 14px;z-index:1000}.skip-link:focus{left:8px;top:8px}</style>
 <script type="text/javascript">
     (function(c,l,a,r,i,t,y){
         c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
@@ -64,8 +64,9 @@ footer{padding:28px 0 60px;border-top:1px solid var(--line);color:var(--ink-soft
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://the-open-grove.com/#org", "name": "Open Grove Goods", "url": "https://the-open-grove.com/", "email": "hello@the-open-grove.com", "sameAs": ["https://shop.the-open-grove.com/", "https://opengrovegoods.etsy.com", "https://www.tiktok.com/@occulus72", "https://www.instagram.com/lauraofthegrove/", "https://www.threads.net/@lauraofthegrove", "https://www.pinterest.com/gkeefers/"]}, {"@type": "WebSite", "@id": "https://the-open-grove.com/#website", "url": "https://the-open-grove.com/", "name": "The Open Grove", "publisher": {"@id": "https://the-open-grove.com/#org"}}, {"@type": "Product", "name": "Pagan and Proud - Ankh Tee", "url": "https://the-open-grove.com/products/ankh-tee.html", "brand": {"@id": "https://the-open-grove.com/#org"}, "offers": {"@type": "Offer", "url": "https://the-open-grove.com/products/ankh-tee.html", "priceCurrency": "USD", "price": "24.99", "availability": "https://schema.org/InStock", "seller": {"@id": "https://the-open-grove.com/#org"}}}]}</script>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 <header><div class="wrap"><a href="../index.html">The Open Grove</a></div></header>
-<main><div class="wrap">
+<main id="main"><div class="wrap">
 <img class="product-img" src="https://images-api.printify.com/mockup/6af2763f56b36ab2830cc952/12052/102005/pagan-and-proud-ankh-tee.jpg?camera_label=front-2&amp;revision=1794274953249&amp;s=2048" alt="Pagan and Proud - Ankh Tee">
 <h1>Pagan and Proud - Ankh Tee</h1>
 <p class="price">$24.99</p>
@@ -93,6 +94,7 @@ footer{padding:28px 0 60px;border-top:1px solid var(--line);color:var(--ink-soft
   else { requestAnimationFrame(function(){ requestAnimationFrame(reveal); }); }
   document.addEventListener('click', function(ev){
     if (reduced) return;
+    if (ev.defaultPrevented || ev.button !== 0 || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
     var a = ev.target.closest ? ev.target.closest('a') : null;
     if (!a) return;
     var href = a.getAttribute('href');
@@ -104,7 +106,7 @@ footer{padding:28px 0 60px;border-top:1px solid var(--line);color:var(--ink-soft
     if (url.pathname === window.location.pathname && url.search === window.location.search) return;
     ev.preventDefault();
     veil.classList.add('on');
-    window.setTimeout(function(){ window.location.href = url.href; }, 380);
+    window.setTimeout(function(){ window.location.href = url.href; }, 150);
   });
 })();
 </script>
