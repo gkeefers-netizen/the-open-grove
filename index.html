@@ -1025,7 +1025,7 @@ function lastPassedIndex(from){
 }
 function nextFestival(from){
   var best=null, bestDays=Infinity;
-  FESTIVALS.forEach(function(f){ var d = daysUntil(f, from); if (d>0 && d<bestDays){ bestDays=d; best=f; } });
+  FESTIVALS.forEach(function(f){ var d = daysUntil(f, from); if (d>=0 && d<bestDays){ bestDays=d; best=f; } });
   return { f: best, days: bestDays };
 }
 var todayFestIdx = lastPassedIndex(new Date());
@@ -1048,7 +1048,7 @@ function moonPhase(date){
   else if (age < 9.23){ name='First Quarter'; emoji='🌓'; }
   else if (age < 14.5){ name='Waxing Gibbous'; emoji='🌔'; }
   else if (age < 16.61){ name='Full Moon'; emoji='🌕'; }
-  else if (age < 22.15){ name='Waxing Crescent'; emoji='🌖'; }
+  else if (age < 22.15){ name='Waning Gibbous'; emoji='🌖'; }
   else if (age < 23.99){ name='Last Quarter'; emoji='🌗'; }
   else { name='Waning Crescent'; emoji='🌘'; }
   return { age: age, illum: illum, name: name, emoji: emoji };
@@ -1075,6 +1075,7 @@ var MOON_NOW = moonPhase(new Date());
 var NEXT_FULL = nextFullMoon(new Date());
 function fillToday(){
   var now = new Date();
+  MOON_NOW = moonPhase(now); NEXT_FULL = nextFullMoon(now);
   var dateStr = now.toLocaleDateString(undefined, { weekday:'long', month:'long', day:'numeric', year:'numeric' });
   document.getElementById('t-date').textContent = dateStr;
   var sd = new Date(now); if (HEMISPHERE === 'south') sd.setMonth(sd.getMonth() + 6);
@@ -1102,7 +1103,7 @@ function fillToday(){
   document.getElementById('t-next').textContent = nx.f.name;
   document.getElementById('t-next-s').textContent = festDates(nx.f) + ' · in ' + nx.days + (nx.days===1?' day':' days');
   var cd = document.getElementById('t-count');
-  if (cd) cd.textContent = nx.days + (nx.days===1?' day':' days');
+  if (cd) cd.textContent = nx.days===0 ? 'Today' : nx.days + (nx.days===1?' day':' days');
   var cds = document.getElementById('t-count-s');
   if (cds){
     var fd = new Date(now.getFullYear(), now.getMonth(), now.getDate());
