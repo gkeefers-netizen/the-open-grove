@@ -439,14 +439,14 @@ html.hc .hero-glow,html.hc .hero-embers{display:none}
       <h3>Raven's Daily Message</h3>
       <p class="sub">One rune and one verse for today — the same pair all day, drawn from the tools below.</p>
       <div class="rune-stage" style="min-height:0">
-        <div class="rune-tile"><div class="glyph" id="dm-rune-glyph">ᚠ</div><div class="rname" id="dm-rune-name">Fehu — wealth · cattle · earned prosperity</div><div class="rpos">Today's rune</div></div>
+        <div class="rune-tile"><div class="glyph" id="dm-rune-glyph">ᚠ</div><div class="rname" id="dm-rune-name">Fehu — wealth · cattle · earned prosperity</div><div class="rpos" id="dm-rune-pos">Example rune</div></div>
       </div>
       <div class="verse-box" style="margin-top:16px">
         <blockquote id="dm-verse-text">Even the road to a bad friend is long, though he live close by;<br>but the road to a good friend is short, though he live far away.</blockquote>
         <div class="verse-src" id="dm-verse-src">Hávamál 34 (adapted) — Distance is measured in welcome, not miles.</div>
       </div>
-      <p id="dm-reflection" style="margin:16px 0 0">Today Fehu (wealth · cattle · earned prosperity) meets Hávamál 34 (adapted): Distance is measured in welcome, not miles. Carry the rune’s question with you — Where does my prosperity need to flow?</p>
-      <noscript><p style="margin:16px 0 0;font-size:.92rem">The rune and verse above are today’s pair as of Friday, November 27, 2026 — written into this page when it was last updated. With JavaScript on, the page draws each day’s pair fresh.</p></noscript>
+      <p id="dm-reflection" style="margin:16px 0 0">Example pairing: Fehu (wealth · cattle · earned prosperity) meets Hávamál 34 (adapted): Distance is measured in welcome, not miles. Carry the rune’s question with you — Where does my prosperity need to flow?</p>
+      <noscript><p style="margin:16px 0 0;font-size:.92rem">The rune and verse above are an example pairing. With JavaScript on, the page draws each day’s pair fresh.</p></noscript>
     </div>
     <div class="duo">
       <div class="tool-card" id="verse-card">
@@ -672,6 +672,8 @@ function showDailyMessage(){
   if (vt) vt.innerHTML = verseHTML(v);
   var vs = document.getElementById('dm-verse-src');
   if (vs) vs.textContent = v.n + ' — ' + v.note;
+  var rp = document.getElementById('dm-rune-pos');
+  if (rp) rp.textContent = "Today's rune";
   var rf = document.getElementById('dm-reflection');
   if (rf) rf.textContent = 'Today ' + r[1] + ' (' + r[2] + ') meets ' + v.n + ': ' + v.note + ' Carry the rune\u2019s question with you — ' + r[4];
 }
