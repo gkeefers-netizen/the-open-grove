@@ -1,0 +1,44 @@
+name: Add Metricool tracker
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Insert Metricool tracker into every HTML head
+        run: |
+          python3 - <<'PY'
+          import pathlib, re
+          snippet = '<script>function loadScript(a){var b=document.getElementsByTagName("head")[0],c=document.createElement("script");c.type="text/javascript",c.src="https://tracker.metricool.com/resources/be.js",c.onreadystatechange=a,c.onload=a,b.appendChild(c)}loadScript(function(){beTracker.t({hash:"758f2f2ac893f5d6b6603cd7a595c08f"})});</script>'
+          changed = []
+          for p in pathlib.Path('.').rglob('*.html'):
+              if '.git' in p.parts:
+                  continue
+              t = p.read_text(encoding='utf-8', errors='ignore')
+              orig = t
+              if 'metricool' in t.lower():
+                  continue
+              def csp(m):
+                  directive = m.group(0)
+                  if 'tracker.metricool.com' in directive:
+                      return directive
+                  return directive.rstrip(';') + ' https://tracker.metricool.com;'
+              t = re.sub(r'script-src[^;\"]*;', csp, t, count=1)
+              if '</head>' in t:
+                  t = t.replace('</head>', snippet + chr(10) + '</head>', 1)
+              if t != orig:
+                  p.write_text(t, encoding='utf-8')
+                  changed.append(str(p))
+          print('Updated %d files' % len(changed))
+          print(chr(10).join(changed))
+          PY
+      - name: Commit and remove this workflow
+        run: |
+          rm .github/workflows/add-metricool.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Add Metricool tracker to site head"
+          git push
