@@ -842,6 +842,41 @@ html.hc .hero-glow,html.hc .hero-embers{display:none}
     <p style="margin-top:18px">Want to go deeper? <a href="library/beginners-guide-pagan-practice.html">The Beginner&rsquo;s Guide</a> introduces every path honestly, <a href="library/deities.html">Gods &amp; Goddesses</a> profiles the gods one at a time, <a href="library/">the Library</a> keeps the reading room open, and the <a href="community.html">community</a> gathers on Discord and Facebook. Designs for your practice live at <a href="https://shop.the-open-grove.com">shop.the-open-grove.com</a>.</p>
   </div>
 </section>
+<section class="tight" id="qr-card">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="rule"></div>
+      <h2>Something ancient is calling — pass it on</h2>
+      <p>Know someone who keeps feeling the pull of the old gods, the seasons, or a quieter practice? Send them this card. The QR code opens the free Starter Kit — no purchase, no account, just a door held open. Download it and share it digitally wherever your people are: a text, a post, a story, an email.</p>
+    </div>
+    <div style="display:flex;gap:28px;flex-wrap:wrap;align-items:flex-start;margin-top:22px">
+      <img src="images/something-ancient-is-calling-card.svg" width="1080" height="1350" loading="lazy" style="width:min(420px,100%);height:auto;border-radius:var(--radius);box-shadow:var(--shadow)" alt="Card reading: Something ancient is calling. Are you listening? A QR code linking to the free Open Grove Starter Kit, above the words: The fire is already lit. the-open-grove.com" />
+      <div style="flex:1 1 260px;max-width:52ch">
+        <p>The card is free to share as-is. Please send the whole card, so the words and the code travel together — and if you would rather share just the code, that is here too.</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
+          <a class="btn btn-moss" href="images/something-ancient-is-calling-card.svg" download onclick="event.preventDefault();groveDownloadPng('images/something-ancient-is-calling-card.svg','something-ancient-is-calling-card.png')">Download the card (PNG)</a>
+          <a class="btn btn-line" href="images/open-grove-qr.svg" download onclick="event.preventDefault();groveDownloadPng('images/open-grove-qr.svg','open-grove-qr.png')">Download the QR code only (PNG)</a>
+          <a class="btn btn-line" href="mailto:?subject=Something%20ancient%20is%20calling&amp;body=Thought%20of%20you%20when%20I%20saw%20this.%20Free%20starter%20kit%20for%20the%20curious%3A%20https%3A%2F%2Fthe-open-grove.com%2Fstarter-kit.html%3Futm_source%3Dqr%26utm_medium%3Ddigital%26utm_campaign%3Dancient-calling">Email it to a friend</a>
+        </div>
+        <p style="margin-top:16px">Scanning the code lands on the <a href="starter-kit.html?utm_source=qr&amp;utm_medium=digital&amp;utm_campaign=ancient-calling">free Starter Kit</a>. New yourself? Take the free <a href="seven-day-challenge.html">Seven-Day Challenge</a> — five minutes a day — or spend <a href="a-minute-with-wren.html">a minute with Wren the raven</a>.</p>
+        <p>Questions about sharing it? <a href="mailto:hello@the-open-grove.com">hello@the-open-grove.com</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+function groveDownloadPng(svgPath, pngName){
+  fetch(svgPath).then(function(r){ return r.text(); }).then(function(t){
+    var b = t.match(/base64,([A-Za-z0-9+/=]+)/)[1];
+    var bin = atob(b), arr = new Uint8Array(bin.length);
+    for (var i=0;i<bin.length;i++) arr[i] = bin.charCodeAt(i);
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([arr], {type:'image/png'}));
+    a.download = pngName; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); }, 2000);
+  }).catch(function(){ window.location.href = svgPath; });
+}
+</script>
 </main>
 <footer>
   <div class="wrap">
