@@ -137,6 +137,6 @@
   }
  ],
  "note": "This is the ONE events file for the site. The weekly pagan-events check updates this file, and the on-site guide bot (guide-bot.js) reads it. Do not keep a second copy of the list anywhere else. An event with \"url\": null has no link on file yet \u2014 add one when it is known rather than guessing.",
- "scope": "In-person gatherings within 50 miles of the grove (Indian Valley, VA 24105), plus online gatherings anyone can join from anywhere.",
+ "scope": "In-person gatherings within 50 miles of the grove (Indian Valley, Virginia), plus online gatherings anyone can join from anywhere.",
  "updated": "2026-11-24"
 }
