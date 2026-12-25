@@ -172,12 +172,12 @@ nav{position:sticky;top:0;z-index:60;background:color-mix(in srgb, var(--bg) 94%
 .hero img{width:100%;height:min(72vh,620px);object-fit:cover;object-position:center 62%;animation:hero-pan 30s ease-in-out infinite alternate}
 @keyframes hero-pan{from{transform:scale(1) translate(0,0)}to{transform:scale(1.1) translate(-2%,1.5%)}}
 @keyframes hero-rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
-.hero-shade{position:absolute;inset:0;background:linear-gradient(to top, rgba(10,20,12,.9) 0%, rgba(10,20,12,.44) 46%, rgba(10,20,12,.14) 75%)}
+.hero-shade{position:absolute;inset:0;background:linear-gradient(to top, rgba(10,20,12,.94) 0%, rgba(10,20,12,.68) 46%, rgba(10,20,12,.34) 75%)}
 .hero-text{position:absolute;inset:auto 0 0 0;padding:28px 0 40px}
-.hero-text .wrap{position:relative}
+.hero-text .wrap{position:relative;background:rgba(10,20,12,.62);padding:22px 24px;border-radius:16px}
 .hero h1{font-size:clamp(2.5rem,6.5vw,4.3rem);max-width:14ch;text-shadow:0 2px 24px rgba(0,0,0,.55);animation:hero-rise .8s ease-out both}
 .hero h1 em{font-style:italic;color:#eec27a}
-.hero p.lede{font-size:clamp(1.08rem,2.4vw,1.3rem);max-width:58ch;margin:14px 0 0;color:#efe8cf;animation:hero-rise .8s .15s ease-out both}
+.hero p.lede{font-size:clamp(1.08rem,2.4vw,1.3rem);max-width:58ch;margin:14px 0 0;color:#fff8e1;text-shadow:0 1px 12px rgba(0,0,0,.65);animation:hero-rise .8s .15s ease-out both}
 .hero-cta{margin-top:22px;display:flex;gap:12px;flex-wrap:wrap;font-family:"Alegreya Sans",sans-serif;animation:hero-rise .8s .3s ease-out both}
 .hero-embers{position:absolute;inset:0;overflow:hidden;pointer-events:none}
 .ember{position:absolute;bottom:-12px;border-radius:50%;background:#f2c14e;box-shadow:0 0 10px 2px rgba(242,193,78,.65);opacity:0;animation:ember-rise 10s linear infinite}
@@ -479,13 +479,12 @@ html.hc .hero-glow,html.hc .hero-embers{display:none}
     <div class="wrap">
       <p class="sans" style="letter-spacing:.14em;text-transform:uppercase;font-size:.85rem;font-weight:700;margin:0 0 10px">Norse paganism &amp; Heathen practice for beginners</p>
       <h1>Begin with the <em>old gods</em>.</h1>
-      <p class="lede">New to the Norse gods and the Heathen path? Start here. A plain-spoken guide to Norse paganism for beginners — meet Odin and the Heathen gods, living gods people pray to today, learn the Elder Futhark runes and the Hávamál, and start a small practice at home. We say plainly what is history, what is modern practice, and what is our own. No gate. No test. Come as you are — the fire is already lit.</p>
+      <p class="lede">A plain-spoken guide to Norse paganism for beginners — meet the living gods, learn the Elder Futhark runes and the Hávamál, and start a small practice at home. No gate. No test. The fire is already lit.</p>
       <div class="hero-cta">
         <a class="btn btn-gold" href="#starter-kit">Get the free Starter Kit</a>
         <a class="btn btn-ghost" href="https://shop.the-open-grove.com" target="_blank" rel="noopener">Visit the shop</a>
       </div>
-      <p class="shop-note" style="margin-top:10px">Original designs · Printed to order in the US · Flat $9.95 Shopify shipping, shown before checkout · Real help from a real person: <a href="mailto:hello@the-open-grove.com">hello@the-open-grove.com</a></p>
-      <p class="shop-note" style="margin-top:14px">Or <a href="library/heathenry.html">start down the Heathen path</a> &middot; <a href="library/rune-of-the-day.html">draw a rune for today</a> &middot; <a href="https://shop.the-open-grove.com" target="_blank" rel="noopener">visit the shop</a></p>
+      <p class="shop-note" style="margin-top:14px">Or <a href="library/heathenry.html">start down the Heathen path</a> &middot; <a href="library/rune-of-the-day.html">draw a rune for today</a></p>
     </div>
   </div>
 </header>
