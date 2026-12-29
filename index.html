@@ -138,7 +138,7 @@ src="https://www.facebook.com/tr?id=29081718441491025&ev=PageView&noscript=1"
   <h2 id="roadmap-h">New here? Three steps to the fire.</h2>
   <p class="sub">No gate. No test. No one true way. Start small, at your own hearth.</p>
   <div class="steps">
-   <a class="step reveal" href="#starter-kit"><span class="n">1</span><h3>Take the free Starter Kit</h3><p>First words, first rite, first week — plain and ready to use.</p><span class="go">Get it free &rarr;</span></a>
+   <a class="step reveal" href="#starter-kit"><span class="n">1</span><h3>Take the free Starter Kit</h3><p>First words, first rite, first week — a kit for every path, plain and ready to use.</p><span class="go">Get it free &rarr;</span></a>
    <a class="step reveal" href="library/heathenry.html"><span class="n">2</span><h3>Meet the old gods</h3><p>Living gods, honest stories, and where the sources go quiet.</p><span class="go">Walk the Heathen path &rarr;</span></a>
    <a class="step reveal" href="library/rune-of-the-day.html"><span class="n">3</span><h3>Draw today&rsquo;s rune</h3><p>One rune, one plain meaning, one small thing to carry today.</p><span class="go">Draw a rune &rarr;</span></a>
   </div>
@@ -343,10 +343,11 @@ src="https://www.facebook.com/tr?id=29081718441491025&ev=PageView&noscript=1"
       <form id="kit-form" novalidate>
         <label class="visually-hidden" for="kit-email">Email address</label>
         <input type="email" id="kit-email" name="email" placeholder="Your email address" autocomplete="email" required>
+        <label class="visually-hidden" for="kit-path">Your path (optional)</label><select id="kit-path" name="path"><option value="general">Path: not chosen yet</option><option value="norse">Norse / Heathenry</option><option value="wicca">Wicca</option><option value="druidry">Druidry</option><option value="hellenic">Hellenic / Greek</option><option value="kemetic">Kemetic / Egyptian</option><option value="celtic">Celtic</option><option value="roman">Roman</option><option value="eclectic">Eclectic / General Pagan</option></select>
         <button class="btn btn-moss" type="submit">Send me the Starter Kit</button>
       </form>
       <p id="kit-note" aria-live="polite"></p>
-      <p class="shop-note">Free to keep, share, and print. No spam, and you can leave anytime. Read our <a href="privacy.html">Privacy Policy</a>. <a href="starter-kit.html">More about the guide &rarr;</a> Or read the free five-step sample first: <a href="library/first-steps-at-the-hearth.html">First Steps at the Hearth</a> — and if you want the three taught pieces, see <a href="shop.html#first-steps-gift-set">First Steps in the shop</a>.</p>
+      <p class="shop-note">Free to keep, share, and print. No spam, and you can leave anytime. Read our <a href="privacy.html">Privacy Policy</a>. <a href="choose-your-path.html"><strong>Choose your path</strong> — a kit for every tradition &rarr;</a> <a href="starter-kit.html">More about the guide &rarr;</a> Or read the free five-step sample first: <a href="library/first-steps-at-the-hearth.html">First Steps at the Hearth</a> — and if you want the three taught pieces, see <a href="shop.html#first-steps-gift-set">First Steps in the shop</a>.</p>
     </div>
   </div>
 </section>
@@ -436,7 +437,7 @@ src="https://www.facebook.com/tr?id=29081718441491025&ev=PageView&noscript=1"
     fetch('https://a.klaviyo.com/client/subscriptions/?company_id=XxCFrT', {
       method: 'POST',
       headers: {'Content-Type': 'application/json', 'revision': '2024-10-15'},
-      body: JSON.stringify({data:{type:'subscription',attributes:{profile:{data:{type:'profile',attributes:{email:email}}},custom_source:'Starter Kit homepage'},relationships:{list:{data:{type:'list',id:'VWn4Gd'}}}}})
+      body: JSON.stringify({data:{type:'subscription',attributes:{profile:{data:{type:'profile',attributes:{email:email,properties:{path_interest:((document.getElementById('kit-path')||{}).value||'general')}}},custom_source:'Starter Kit — '+((document.getElementById('kit-path')||{}).value||'general')},relationships:{list:{data:{type:'list',id:'VWn4Gd'}}}}})
     }).then(function(res){
       if (!res.ok) throw new Error('subscribe failed');
       note.textContent = 'Your Starter Kit is on its way — check your inbox.';
