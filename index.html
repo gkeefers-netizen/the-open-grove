@@ -422,6 +422,42 @@ html.hc .hero-glow,html.hc .hero-embers{display:none}
 @keyframes twinkle-glow{0%,100%{text-shadow:0 0 2px rgba(201,162,39,0)}50%{text-shadow:0 0 10px rgba(201,162,39,.75)}}
 @keyframes twinkle-star{0%,100%{opacity:.25}50%{opacity:1}}
 @media (prefers-reduced-motion: reduce){.twinkle-link,.twinkle-link::after{animation:none}}
+
+/* Refresh 2026-12-29: pop + retention (council-reviewed) */
+.hero h1{font-size:clamp(2.9rem,7.5vw,5rem)}
+.hero .btn-gold{box-shadow:0 8px 28px rgba(192,127,26,.45);font-weight:700}
+.hero-chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;font-family:"Alegreya Sans",sans-serif;font-size:.9rem}
+.hero-chips span{border:1px solid rgba(238,194,122,.65);border-radius:999px;padding:5px 12px;background:rgba(10,20,12,.55);color:#fff8e1}
+.roadmap{background:linear-gradient(180deg,var(--bg2),var(--bg));border-bottom:1px solid var(--line);padding:34px 0 8px}
+.roadmap h2{font-size:clamp(1.9rem,4vw,2.6rem);text-align:center}
+.roadmap .sub{text-align:center;color:var(--ink-soft);margin:6px auto 22px;max-width:52ch}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.step{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--amber-bright);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);text-decoration:none;color:var(--ink);display:block;transition:transform .25s ease,box-shadow .25s ease}
+.step:hover,.step:focus-visible{transform:translateY(-4px)}
+.step .n{font-family:"Cormorant Garamond",serif;font-size:2rem;font-weight:700;color:var(--amber);line-height:1}
+.step h3{font-size:1.45rem;margin:8px 0 6px}
+.step p{margin:0;color:var(--ink-soft)}
+.step .go{font-family:"Alegreya Sans",sans-serif;font-weight:700;color:var(--amber);display:inline-block;margin-top:12px}
+.tonight{padding:34px 0 6px}
+.tonight h2{font-size:clamp(1.9rem,4vw,2.6rem)}
+.tonight .sub{color:var(--ink-soft);max-width:60ch}
+.myth-row{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:18px}
+.myth-card{background:#14231a;color:#f5efdb;border-radius:var(--radius);padding:20px;text-decoration:none;display:block;border:1px solid var(--gold-line);transition:transform .25s ease}
+.myth-card:hover,.myth-card:focus-visible{transform:translateY(-4px)}
+.myth-card .k{font-family:"Alegreya Sans",sans-serif;letter-spacing:.12em;text-transform:uppercase;font-size:.75rem;font-weight:700;color:#eec27a}
+.myth-card h3{font-size:1.5rem;margin:8px 0 6px;color:#fff8e1}
+.myth-card p{margin:0;color:#d6dcbd}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+.sticky-cta{display:none}
+@media (max-width:760px){.steps,.myth-row{grid-template-columns:1fr}
+ .sticky-cta{display:flex;gap:10px;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:55;background:rgba(20,35,26,.96);border:1px solid var(--gold-line);border-radius:16px;padding:10px;box-shadow:0 12px 34px rgba(0,0,0,.35)}
+ .sticky-cta a{flex:1;text-align:center;text-decoration:none;font-family:"Alegreya Sans",sans-serif;font-weight:700;border-radius:10px;padding:13px 8px;min-height:48px}
+ .sticky-cta .a{background:#c07f1a;color:#1c1404}.sticky-cta .b{border:1px solid #eec27a;color:#fff8e1}
+ body{padding-bottom:92px}}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}.step,.myth-card{transition:none}}
+html.hc .myth-card{background:#fff;color:#000}html.hc .myth-card h3,html.hc .myth-card p{color:#000}
+@media print{.sticky-cta{display:none!important}}
 </style>
 <script type="text/javascript">
     (function(c,l,a,r,i,t,y){
@@ -481,8 +517,9 @@ html.hc .hero-glow,html.hc .hero-embers{display:none}
       <p class="lede">A plain-spoken guide to Norse paganism for beginners — meet the living gods, learn the Elder Futhark runes and the Hávamál, and start a small practice at home. No gate. No test. The fire is already lit.</p>
       <div class="hero-cta">
         <a class="btn btn-gold" href="#starter-kit">Get the free Starter Kit</a>
-        <a class="btn btn-ghost" href="https://shop.the-open-grove.com?utm_source=the-open-grove.com&amp;utm_medium=website&amp;utm_campaign=hero-homepage" target="_blank" rel="noopener">Visit the shop</a>
+        <a class="btn btn-ghost" href="#roadmap">Start here — 3 steps</a>
       </div>
+      <div class="hero-chips" aria-label="What you will find here"><span>Free Starter Kit</span><span>Plain guides, honest gaps</span><span>No gate, no test</span><span>New myth short every week</span></div>
       <div class="hero-product" style="margin-top:18px;display:flex;gap:14px;align-items:center;max-width:520px;background:rgba(245,239,219,.12);border:1px solid rgba(238,194,122,.55);border-radius:14px;padding:10px 14px 10px 10px">
         <img src="images/ravens-woodcut-480w.webp" width="480" height="320" loading="lazy" decoding="async" alt="Raven woodcut artwork" style="width:84px;height:64px;object-fit:cover;border-radius:10px;flex:0 0 auto" />
         <p style="margin:0;color:#fff8e1"><span class="sans" style="display:block;letter-spacing:.12em;text-transform:uppercase;font-size:.72rem;font-weight:700;color:#eec27a">One piece for the morning hearth</span>
@@ -493,6 +530,27 @@ html.hc .hero-glow,html.hc .hero-embers{display:none}
     </div>
   </div>
 </header>
+
+<section class="roadmap" id="roadmap" aria-labelledby="roadmap-h">
+ <div class="wrap">
+  <h2 id="roadmap-h">New here? Three steps to the fire.</h2>
+  <p class="sub">No gate. No test. No one true way. Start small, at your own hearth.</p>
+  <div class="steps">
+   <a class="step reveal" href="#starter-kit"><span class="n">1</span><h3>Take the free Starter Kit</h3><p>First words, first rite, first week — plain and ready to use.</p><span class="go">Get it free &rarr;</span></a>
+   <a class="step reveal" href="library/heathenry.html"><span class="n">2</span><h3>Meet the old gods</h3><p>Living gods, honest stories, and where the sources go quiet.</p><span class="go">Walk the Heathen path &rarr;</span></a>
+   <a class="step reveal" href="library/rune-of-the-day.html"><span class="n">3</span><h3>Draw today&rsquo;s rune</h3><p>One rune, one plain meaning, one small thing to carry today.</p><span class="go">Draw a rune &rarr;</span></a>
+  </div>
+  <div class="tonight" aria-labelledby="tonight-h">
+   <h2 id="tonight-h">Tonight at the grove</h2>
+   <p class="sub">Short myths, told honestly — under a minute each. Come back weekly; the fire stays lit.</p>
+   <div class="myth-row">
+    <a class="myth-card reveal" href="library/myths/wild-hunt-door.html"><span class="k">Newest myth short</span><h3>At Yule the Dead Rode Past</h3><p>Hear hooves in the Yule dark? The old advice wasn&rsquo;t &ldquo;come in.&rdquo;</p></a>
+    <a class="myth-card reveal" href="library/myths/loki-blood-brother.html"><span class="k">Myth short</span><h3>Loki Was Odin&rsquo;s Blood-Brother</h3><p>Not his son. The sources say so plainly — here is the line.</p></a>
+    <a class="myth-card reveal" href="https://this-week-in-the-grove.beehiiv.com/subscribe" target="_blank" rel="noopener"><span class="k">Free weekly letter</span><h3>Take a Seat at the Hearth</h3><p>This Week in the Grove — one letter, all paths welcome, Norse spine.</p></a>
+   </div>
+  </div>
+ </div>
+</section>
 <div style="background:#14231a;color:#f5efdb;text-align:center;padding:18px 20px;border-top:3px solid #b97a14;border-bottom:3px solid #b97a14"><a href="https://locallyownedandoperated.org/" target="_blank" rel="noopener" style="display:inline-block;background:#f5efdb;padding:10px 14px;border-radius:10px"><svg xmlns="http://www.w3.org/2000/svg" width="340" height="64" viewBox="0 0 340 64" role="img" aria-label="Locally Owned and Operated Certification"><rect width="340" height="64" rx="10" fill="#f5efdb"/><text x="170" y="27" text-anchor="middle" font-family="Georgia,serif" font-size="17" font-weight="700" fill="#14231a">LOCALLY OWNED</text><text x="170" y="50" text-anchor="middle" font-family="Georgia,serif" font-size="17" font-weight="700" fill="#14231a">&amp; OPERATED ★ CERTIFIED</text></svg></a><div class="sans" style="font-weight:700;font-size:1.05rem;margin-top:8px">Open Grove Goods is certified Locally Owned &amp; Operated — Indian Valley, Virginia.</div></div>
 
 <div class="today" role="region" aria-label="Today in the turning year">
@@ -1383,5 +1441,12 @@ showVerse();
 
 <script src="guide-bot.js"></script>
 <script src="consent.js" defer></script>
+
+<nav class="sticky-cta" aria-label="Quick start"><a class="a" href="#starter-kit">Free Starter Kit</a><a class="b" href="library/rune-of-the-day.html">Draw a rune</a></nav>
+<script>
+(function(){var els=document.querySelectorAll('.reveal');if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches){els.forEach(function(e){e.classList.add('in')});return;}
+var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}})},{threshold:.15});
+els.forEach(function(e){io.observe(e)});})();
+</script>
 </body>
 </html>
