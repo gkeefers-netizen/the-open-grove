@@ -1,0 +1,9 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Search the Grove | The Open Grove</title><meta name="description" content="Search plain Norse and Heathen beginner guides, myth shorts, handmade pieces and community pages at The Open Grove.">
+<link rel="canonical" href="https://the-open-grove.com/search.html"><link rel="icon" href="/images/favicon.svg"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="alternate" type="application/rss+xml" title="The Open Grove" href="/feed.xml">
+<style>body{font-family:Georgia,serif;background:#f7f0df;color:#24352c;margin:0;padding:2rem 1rem}main{max-width:760px;margin:auto}input{width:100%;padding:1rem;font-size:1.1rem;border:2px solid #24473a;border-radius:12px}li{margin:.8rem 0}a{color:#7a3b1e}</style></head>
+<body><main><p><a href="/">← The Open Grove</a></p><h1>Search the Grove</h1><p>Guides, gods, myth shorts, handmade and community — plain and honest.</p>
+<label for="q">Search</label><input id="q" type="search" placeholder="Try Loki, runes, altar, Mossy…" autofocus>
+<ul id="r"></ul><noscript><p>Search needs JavaScript; browse the <a href="/sitemap.xml">sitemap</a>.</p></noscript></main>
+<script>let d=[];fetch('/search-index.json').then(r=>r.json()).then(x=>{d=x;show('')});const q=document.getElementById('q'),r=document.getElementById('r');function show(v){r.innerHTML=d.filter(i=>(i.title+' '+i.desc).toLowerCase().includes(v.toLowerCase())).slice(0,40).map(i=>'<li><a href="'+i.url+'">'+i.title+'</a><br>'+i.desc+'</li>').join('')||'<li>No matches — try a god, rune, or “beginner”.</li>'}q.addEventListener('input',()=>show(q.value))</script></body></html>
